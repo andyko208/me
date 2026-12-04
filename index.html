@@ -173,8 +173,36 @@
             font-style: normal;
             cursor: pointer;
         }
+        .category-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .category-filter-btn {
+            font-family: inherit;
+            font-size: 0.9em;
+            background-color: #fff;
+            color: #333;
+            padding: 6px 14px;
+            border: 1px solid #555;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+        }
+        .category-filter-btn:hover {
+            background-color: #f4f4f4;
+        }
+        .category-filter-btn:focus-visible {
+            outline: 2px solid #007acc;
+            outline-offset: 2px;
+        }
+        .category-filter-btn[aria-pressed="true"] {
+            background-color: #333;
+            color: #fff;
+            border-color: #333;
+        }
         
-    </style>
     </style>
 </head>
 <body>
@@ -206,38 +234,16 @@
     
     <!-- sections -->
     <div class="last_updated"><p>Last updated: 11.16.2026</p></h3>
-    <div class="sections">
+    <div class="sections" id="papers-section">
         <h2>Papers</h2>
-        <!-- IEEE S&P -->
-        <div class="publication">
-            <h3>Signing in Four Public Software Package Registries: Quantity, Quality, and Influencing Factors</h3>
-            <div class="authors"><p>Taylor R Schorlemmer, Kelechi G Kalu, Luke Chigges, <strong>Kyung Myung Ko</strong>, Eman Abdul-Muhd Abu Isghair, Saurabh Baghi, Santiago Torres-Arias, James C Davis</p></div>
-            <div class="year"><h4>IEEE S&P 2024</h4></div>
-            <div class="buttons">
-                <a href="https://arxiv.org/pdf/2401.14635" target="_blank">Paper</a>
-                <a href="https://github.com/PurdueDualityLab/signature-adoption" target="_blank">Code</a>
-            </div>
+        <div class="category-filters" role="group" aria-label="Filter papers by category">
+            <button type="button" class="category-filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="category-filter-btn" data-filter="computer-vision" aria-pressed="false">Computer Vision</button>
+            <button type="button" class="category-filter-btn" data-filter="multimodal-learning" aria-pressed="false">Multimodal Learning</button>
+            <button type="button" class="category-filter-btn" data-filter="software" aria-pressed="false">Software</button>
         </div>
-        <div class="publication">
-            <h3>Increasing Accessibility for Game-based Learning Experiences: Developing Brain Computer Interface Controls for Minecraft</h3>
-            <div class="authors"><p><strong>Andy Ko</strong>, Vishesh Kumar, Marcelo Worsley</p></div>
-            <div class="year"><h4>Preprint, 2024</h4></div>
-            <div class="buttons">
-                <a href="documents/preprint_BCI-Minecraft.pdf" target="_blank">Paper</a>
-                <a href="https://github.com/andyko208/EEG_Classification" target="_blank">Code</a>
-            </div>
-        </div>
-        <div class="publication">
-            <h3>Detecting Multimodal Hate Speech in Multilingual Setting</h3>
-            <div class="authors"><p>Cleaned and analyzed the speech and text multimodal dataset, trained and evaluated the proposed model from scratch.</p></div>
-            <div class="year"><h4>PyTorch, torchaudio, seamless_communication</h4></div>
-            <div class="buttons">
-                <a href="documents/preprint_MHSD.pdf" target="_blank">Paper</a>
-                <a href="https://github.com/andyko208/MuTox-Hate-Speech-Detection" target="_blank">Code</a>
-           </div>
-       </div>    
         <!-- AGVFI -->
-        <div class="publication">
+        <div class="publication" data-category="computer-vision">
             <h3>Evaluating Video Frame Interpolation and Audio Guidance Models With Distanced Frame Inputs</h3>
             <div class="authors"><p>Investigated the potential drawback of the state-of-the-art video frame interpolation models
                 that lack performance in interpolating far-distanced input frames. </p></div>
@@ -249,7 +255,7 @@
             </div>
         </div>
         <!-- AVAG AVQA -->
-        <div class="publication">
+        <div class="publication" data-category="computer-vision">
             <h3>Audio-Visual Agreement for Audio-Visual Question Answering</h3>
             <div class="authors"><p>Explored a way to utilize noisy visual and audio features to improve the baseline performance on the subcategory
                 of the audio-visual question answering task on MUSIC-AVQA dataset. </p></div>
@@ -258,11 +264,45 @@
                 <a href="documents/project_report-AVAG_AVQA.pdf" target="_blank">Paper</a>
                 <a href="https://github.com/andyko208/AVAG-AVQA" target="_blank">Code</a>
             </div>
-        </div>    
+        </div>
+        <div class="publication" data-category="multimodal-learning">
+            <h3>Detecting Multimodal Hate Speech in Multilingual Setting</h3>
+            <div class="authors"><p>Cleaned and analyzed the speech and text multimodal dataset, trained and evaluated the proposed model from scratch.</p></div>
+            <div class="year"><h4>PyTorch, torchaudio, seamless_communication</h4></div>
+            <div class="buttons">
+                <a href="documents/preprint_MHSD.pdf" target="_blank">Paper</a>
+                <a href="https://github.com/andyko208/MuTox-Hate-Speech-Detection" target="_blank">Code</a>
+            </div>
+        </div>
+        <div class="publication" data-category="multimodal-learning">
+            <h3>Increasing Accessibility for Game-based Learning Experiences: Developing Brain Computer Interface Controls for Minecraft</h3>
+            <div class="authors"><p><strong>Andy Ko</strong>, Vishesh Kumar, Marcelo Worsley</p></div>
+            <div class="year"><h4>Preprint, 2024</h4></div>
+            <div class="buttons">
+                <a href="documents/preprint_BCI-Minecraft.pdf" target="_blank">Paper</a>
+                <a href="https://github.com/andyko208/EEG_Classification" target="_blank">Code</a>
+            </div>
+        </div>
+        <!-- IEEE S&P -->
+        <div class="publication" data-category="software">
+            <h3>Signing in Four Public Software Package Registries: Quantity, Quality, and Influencing Factors</h3>
+            <div class="authors"><p>Taylor R Schorlemmer, Kelechi G Kalu, Luke Chigges, <strong>Kyung Myung Ko</strong>, Eman Abdul-Muhd Abu Isghair, Saurabh Baghi, Santiago Torres-Arias, James C Davis</p></div>
+            <div class="year"><h4>IEEE S&P 2024</h4></div>
+            <div class="buttons">
+                <a href="https://arxiv.org/pdf/2401.14635" target="_blank">Paper</a>
+                <a href="https://github.com/PurdueDualityLab/signature-adoption" target="_blank">Code</a>
+            </div>
+        </div>
     </div>
     
-    <div class="sections">
+    <div class="sections" id="projects-section">
         <h2>Projects</h2>
+        <div class="category-filters" role="group" aria-label="Filter projects by category">
+            <button type="button" class="category-filter-btn" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="category-filter-btn" data-filter="multimodal-ai" aria-pressed="false">Real-Time &amp; Multimodal AI</button>
+            <button type="button" class="category-filter-btn" data-filter="machine-learning" aria-pressed="false">Machine Learning</button>
+            <button type="button" class="category-filter-btn" data-filter="web-mobile" aria-pressed="false">Web &amp; Mobile</button>
+        </div>
         <!-- <div class="grid-container"> -->
             <!-- <div class="grid-item">
                 <img src="image1.jpg" alt="Image 1">
@@ -286,15 +326,7 @@
                 <a href="https://example.com">Visit</a>
                 </div>
             </div>     -->
-            <div class="publication">
-                <h3>Multivariate Time Series Imputation with GANs</h3>
-                <div class="authors"><p>Sponsored by Caterpillar,   engineered a generative adversarial framework combining Conv1D and LSTM seq2seq architectures to reconstruct missing sensor values across 15-dimensional multivariate time-series data. Evaluated model performance across both low-variance and high-variance anomaly regions.</p></div>
-                <div class="year"><h4>Python, TensorFlow / Keras, LSTM, Conv1D, GANs</h4></div>
-                <div class="buttons">
-                    <a href="https://github.com/andyko208/GAN-Imputation" target="_blank">Code</a>
-                </div>
-            </div>
-            <div class="publication">
+            <div class="publication" data-category="multimodal-ai">
                 <h3>AI Patient Monitoring</h3>
                 <div class="authors"><p>An AI-assisted voice check-in system orchestrating Gemini Live token minting, safety signal detection, and clinician summary generation.</p></div>
                 <div class="year"><h4>TypeScript, React, Python, Gemini Live</h4></div>
@@ -302,7 +334,7 @@
                     <a href="https://github.com/andyko208/monitor-patients" target="_blank">Code</a>
                 </div>
             </div>
-            <div class="publication">
+            <div class="publication" data-category="multimodal-ai">
                 <h3>Real-Time Sermon Translator</h3>
                 <div class="authors"><p>A stateful room architecture via Cloudflare Durable Objects and Gemini Live streaming API, delivering sub-2s translated audio over WebSockets.</p></div>
                 <div class="year"><h4>TypeScript, Cloudflare Durable Objects, Gemini Live, WebSockets</h4></div>
@@ -311,7 +343,24 @@
                     <a href="https://main.sermon-translator-frontend.pages.dev/" target="_blank">Live</a>
                 </div>
             </div>
-            <div class="publication">
+            <div class="publication" data-category="multimodal-ai">
+                <h3>ClothingHere: AI-Powered Clothing Analysis</h3>
+                <div class="authors"><p>Vision and speech pipeline using Gemini API and Web Speech API as primary UX to analyze garments for visually impaired users.</p></div>
+                <div class="year"><h4>Gemini API, Web Speech API, Python/Flask, Docker, Render</h4></div>
+                <div class="buttons">
+                    <a href="https://github.com/andyko208/ClothingHere" target="_blank">Code</a>
+                    <a href="https://clothinghere.onrender.com/" target="_blank">Live</a>
+                </div>
+            </div>
+            <div class="publication" data-category="machine-learning">
+                <h3>Multivariate Time Series Imputation with GANs</h3>
+                <div class="authors"><p>Sponsored by Caterpillar,   engineered a generative adversarial framework combining Conv1D and LSTM seq2seq architectures to reconstruct missing sensor values across 15-dimensional multivariate time-series data. Evaluated model performance across both low-variance and high-variance anomaly regions.</p></div>
+                <div class="year"><h4>Python, TensorFlow / Keras, LSTM, Conv1D, GANs</h4></div>
+                <div class="buttons">
+                    <a href="https://github.com/andyko208/GAN-Imputation" target="_blank">Code</a>
+                </div>
+            </div>
+            <div class="publication" data-category="web-mobile">
                 <h3>Dr. Goldfish: Screen Time Pet</h3>
                 <div class="authors"><p>A cross-platform real-time focus timer across Chrome extension and iOS.</p></div>
                 <div class="year"><h4>Chrome Extension, React Native, Supabase</h4></div>
@@ -320,22 +369,13 @@
                     <a href="https://drgoldfish.com" target="_blank">Website</a>
                 </div>
             </div>
-            <div class="publication">
+            <div class="publication" data-category="web-mobile">
                 <h3>YourSelfLearning: Doomscrolling Detector</h3>
                 <div class="authors"><p>A chrome extension that detects doomscrolling on social media, interrupting with bite-sized todo reminders.</p></div>
                 <div class="year"><h4>React, TypeScript, Chrome API, Tailwind CSS</h4></div>
                 <div class="buttons">
                     <a href="https://github.com/andyko208/YourSelfLearning" target="_blank">Code</a>
                     <a href="https://chromewebstore.google.com/detail/yourselflearning/nobnpfkpkaiohfaokoihmlcodniimppg" target="_blank">Extension</a>
-                </div>
-            </div>
-            <div class="publication">
-                <h3>ClothingHere: AI-Powered Clothing Analysis</h3>
-                <div class="authors"><p>Vision and speech pipeline using Gemini API and Web Speech API as primary UX to analyze garments for visually impaired users.</p></div>
-                <div class="year"><h4>Gemini API, Web Speech API, Python/Flask, Docker, Render</h4></div>
-                <div class="buttons">
-                    <a href="https://github.com/andyko208/ClothingHere" target="_blank">Code</a>
-                    <a href="https://clothinghere.onrender.com/" target="_blank">Live</a>
                 </div>
             </div>
         </div>
@@ -357,6 +397,45 @@
         const audio = document.getElementById('audioPlayer');
         audio.play();
     }
+
+    /**
+     * Initializes category filter buttons for a given section element.
+     * @param {string} sectionId - DOM id of the section containing `.category-filter-btn` and `.publication` elements.
+     */
+    function initCategoryFilters(sectionId) {
+        const section = document.getElementById(sectionId);
+        if (!section) return;
+
+        const filterButtons = section.querySelectorAll('.category-filter-btn');
+        const items = section.querySelectorAll('.publication');
+
+        /**
+         * Filters items in the section by category and updates button pressed states.
+         * @param {string} selectedCategory - Category slug to display, or 'all'.
+         */
+        function applyFilter(selectedCategory) {
+            filterButtons.forEach((button) => {
+                const isSelected = button.dataset.filter === selectedCategory;
+                button.setAttribute('aria-pressed', String(isSelected));
+            });
+
+            items.forEach((item) => {
+                const shouldShow = selectedCategory === 'all' || item.dataset.category === selectedCategory;
+                item.hidden = !shouldShow;
+            });
+        }
+
+        filterButtons.forEach((button) => {
+            button.addEventListener('click', () => {
+                applyFilter(button.dataset.filter || 'all');
+            });
+        });
+
+        applyFilter('all');
+    }
+
+    initCategoryFilters('papers-section');
+    initCategoryFilters('projects-section');
     </script>
 </body>
 </html>
